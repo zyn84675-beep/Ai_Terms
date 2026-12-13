@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأنظمة الرقمية وطرق التحويل التفاعلية</title>
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo و Tajawal للغة العربية و JetBrains Mono للأرقام والرموز البرمجية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        darkBg: '#090d16',
+                        darkCard: '#111827',
+                        darkBorder: '#1f2937',
+                        accentCyan: '#06b6d4',
+                        accentPurple: '#8b5cf6',
+                        accentEmerald: '#10b981',
+                        accentAmber: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* تنسيقات إضافية لضمان اتجاه الأرقام والمعادلات بشكل صحيح */
+        .ltr-math {
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glow-cyan {
+            box-shadow: 0 0 25px -5px rgba(6, 182, 212, 0.25);
+        }
+        .glow-purple {
+            box-shadow: 0 0 25px -5px rgba(139, 92, 246, 0.25);
+        }
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-darkBg dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي (Navbar) -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-darkBg/80 border-b border-slate-200 dark:border-darkBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center text-white font-mono font-bold text-lg shadow-lg">
+                    01
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg sm:text-xl bg-clip-text text-transparent bg-gradient-to-l from-cyan-500 to-purple-500">
+                        مختبر الأنظمة الرقمية
+                    </h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">دليل تفاعلي شامل للتحويل بين الأنظمة العددية</p>
+                </div>
+            </div>
+
+            <!-- روابط التنقل السريع -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold">
+                <a href="#systems" class="hover:text-cyan-500 transition-colors">الأنظمة الأربعة</a>
+                <a href="#converter" class="hover:text-cyan-500 transition-colors">المحوّل الذكي</a>
+                <a href="#from-binary" class="hover:text-cyan-500 transition-colors">التحويل من الثنائي</a>
+                <a href="#to-binary" class="hover:text-cyan-500 transition-colors">التحويل العكسي</a>
+                <a href="#quiz" class="hover:text-cyan-500 transition-colors">اختبر نفسك</a>
+            </nav>
+
+            <!-- زر تبديل المظهر (داكن / نهاري مريح للعين) -->
+            <button id="themeToggle" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition-all flex items-center gap-2 text-sm font-medium" aria-label="تبديل المظهر">
+                <span id="themeIcon">☀️</span>
+                <span id="themeLabel" class="hidden sm:inline">وضع القراءة</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16 w-full">
+
+        <!-- القسم الترحيبي (Hero Section) -->
+        <section class="text-center max-w-3xl mx-auto space-y-4 pt-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-bold border border-cyan-500/20">
+                <span>أساسيات علوم الحاسوب والمنطق الرقمي</span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                افهم لغة الحاسوب وتقنيات <span class="text-transparent bg-clip-text bg-gradient-to-l from-cyan-400 to-purple-500">التحويل الرقمي</span>
+            </h2>
+            <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed">
+                تُستخدم في علوم الحاسوب والرياضيات <strong>أربعة أنظمة رقمية أساسية</strong>. يعتمد كل نظام على <strong>الأساس (Base)</strong>، وهو عدد الرموز المتاحة فيه قبل الانتقال إلى خانة جديدة.
+            </p>
+        </section>
+
+        <!-- 1. الأنظمة الرقمية الأربعة -->
+        <section id="systems" class="space-y-6 scroll-mt-24">
+            <div class="flex items-center justify-between">
+                <h3 class="text-2xl font-bold flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-500 flex items-center justify-center text-sm font-bold">1</span>
+                    الأنظمة الرقمية الأربعة
+                </h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- بطاقة النظام الثنائي -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder hover:border-cyan-500/50 transition-all shadow-sm hover:shadow-md group">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-mono text-xs font-bold">Base 2</span>
+                        <span class="text-2xl font-mono font-bold text-slate-300 dark:text-slate-700 group-hover:text-cyan-500 transition-colors">01</span>
+                    </div>
+                    <h4 class="text-xl font-bold mb-1">الثنائي (Binary)</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">لغة المعالجات والدوائر الكهربائية (تشغيل / إطفاء).</p>
+                    <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+                        <div class="text-xs text-slate-500 mb-1">الرموز المستخدمة:</div>
+                        <div class="ltr-math text-base font-bold text-cyan-600 dark:text-cyan-400">0, 1</div>
+                    </div>
+                </div>
+
+                <!-- بطاقة النظام الثماني -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder hover:border-emerald-500/50 transition-all shadow-sm hover:shadow-md group">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-bold">Base 8</span>
+                        <span class="text-2xl font-mono font-bold text-slate-300 dark:text-slate-700 group-hover:text-emerald-500 transition-colors">0-7</span>
+                    </div>
+                    <h4 class="text-xl font-bold mb-1">الثماني (Octal)</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">اختصار الأرقام الثنائية الطويلة وأذونات أنظمة لينكس.</p>
+                    <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+                        <div class="text-xs text-slate-500 mb-1">الرموز المستخدمة:</div>
+                        <div class="ltr-math text-base font-bold text-emerald-600 dark:text-emerald-400">0, 1, 2, 3, 4, 5, 6, 7</div>
+                    </div>
+                </div>
+
+                <!-- بطاقة النظام العشري -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder hover:border-amber-500/50 transition-all shadow-sm hover:shadow-md group">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="px-3 py-1 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 font-mono text-xs font-bold">Base 10</span>
+                        <span class="text-2xl font-mono font-bold text-slate-300 dark:text-slate-700 group-hover:text-amber-500 transition-colors">0-9</span>
+                    </div>
+                    <h4 class="text-xl font-bold mb-1">العشري (Decimal)</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">النظام البشري اليومي للحسابات والمعاملات.</p>
+                    <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+                        <div class="text-xs text-slate-500 mb-1">الرموز المستخدمة:</div>
+                        <div class="ltr-math text-base font-bold text-amber-600 dark:text-amber-400">0, 1, 2, 3, 4, 5, 6, 7, 8, 9</div>
+                    </div>
+                </div>
+
+                <!-- بطاقة النظام الست عشري -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder hover:border-purple-500/50 transition-all shadow-sm hover:shadow-md group">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="px-3 py-1 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 font-mono text-xs font-bold">Base 16</span>
+                        <span class="text-2xl font-mono font-bold text-slate-300 dark:text-slate-700 group-hover:text-purple-500 transition-colors">0-F</span>
+                    </div>
+                    <h4 class="text-xl font-bold mb-1">الست عشري (Hex)</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">عناوين الذاكرة، ألوان الويب (#FFFFFF)، واختصار الثنائي.</p>
+                    <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+                        <div class="text-xs text-slate-500 mb-1">الرموز المستخدمة:</div>
+                        <div class="ltr-math text-sm font-bold text-purple-600 dark:text-purple-400">0-9 &amp; A, B, C, D, E, F</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط توضيح حروف الست عشري -->
+            <div class="p-4 rounded-2xl bg-purple-500/5 border border-purple-500/20 flex flex-wrap items-center justify-between gap-4">
+                <div class="text-sm font-semibold text-purple-700 dark:text-purple-300">
+                    💡 تذكّر قيم الحروف في النظام الست عشري (Hexadecimal):
+                </div>
+                <div class="flex flex-wrap gap-2 ltr-math text-xs sm:text-sm">
+                    <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-purple-500/30 font-bold"><span class="text-purple-500">A</span> = 10</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-purple-500/30 font-bold"><span class="text-purple-500">B</span> = 11</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-purple-500/30 font-bold"><span class="text-purple-500">C</span> = 12</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-purple-500/30 font-bold"><span class="text-purple-500">D</span> = 13</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-purple-500/30 font-bold"><span class="text-purple-500">E</span> = 14</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-purple-500/30 font-bold"><span class="text-purple-500">F</span> = 15</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. المحوّل الرقمي الفوري مع شرح الخطوات -->
+        <section id="converter" class="scroll-mt-24">
+            <div class="rounded-3xl bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder p-6 sm:p-8 shadow-xl glow-cyan">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4">
+                    <div>
+                        <h3 class="text-2xl font-bold flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-500 flex items-center justify-center text-sm font-bold">⚡</span>
+                            المحوّل الرقمي الذكي (مع خطوات الحل)
+                        </h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">أدخل أي رقم في أي خانة وسيتم تحويله فوراً مع عرض طريقة الحساب</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="setSample('11011010', 'bin')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-cyan-500/20 hover:text-cyan-500 transition-colors font-mono">مثال: 11011010₂</button>
+                        <button onclick="clearInputs()" class="text-xs px-3 py-1.5 rounded-lg bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 transition-colors">مسح</button>
+                    </div>
+                </div>
+
+                <!-- حقول الإدخال الأربعة -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <!-- حقل الثنائي -->
+                    <div class="space-y-1.5">
+                        <label for="inputBin" class="flex justify-between text-xs font-bold text-cyan-600 dark:text-cyan-400">
+                            <span>الثنائي (Binary)</span>
+                            <span class="font-mono">Base 2</span>
+                        </label>
+                        <input type="text" id="inputBin" oninput="handleConversion('bin', this.value)" placeholder="مثال: 1101"
+                            class="w-full ltr-math px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 focus:border-cyan-500 focus:outline-none text-lg font-bold transition-colors">
+                    </div>
+
+                    <!-- حقل الثماني -->
+                    <div class="space-y-1.5">
+                        <label for="inputOct" class="flex justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                            <span>الثماني (Octal)</span>
+                            <span class="font-mono">Base 8</span>
+                        </label>
+                        <input type="text" id="inputOct" oninput="handleConversion('oct', this.value)" placeholder="مثال: 56"
+                            class="w-full ltr-math px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 focus:outline-none text-lg font-bold transition-colors">
+                    </div>
+
+                    <!-- حقل العشري -->
+                    <div class="space-y-1.5">
+                        <label for="inputDec" class="flex justify-between text-xs font-bold text-amber-600 dark:text-amber-400">
+                            <span>العشري (Decimal)</span>
+                            <span class="font-mono">Base 10</span>
+                        </label>
+                        <input type="text" id="inputDec" oninput="handleConversion('dec', this.value)" placeholder="مثال: 13"
+                            class="w-full ltr-math px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 focus:border-amber-500 focus:outline-none text-lg font-bold transition-colors">
+                    </div>
+
+                    <!-- حقل الست عشري -->
+                    <div class="space-y-1.5">
+                        <label for="inputHex" class="flex justify-between text-xs font-bold text-purple-600 dark:text-purple-400">
+                            <span>الست عشري (Hex)</span>
+                            <span class="font-mono">Base 16</span>
+                        </label>
+                        <input type="text" id="inputHex" oninput="handleConversion('hex', this.value)" placeholder="مثال: DA"
+                            class="w-full ltr-math px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 focus:border-purple-500 focus:outline-none text-lg font-bold uppercase transition-colors">
+                    </div>
+                </div>
+
+                <!-- رسالة تنبيه في حال إدخال رمز خاطئ -->
+                <div id="errorBox" class="hidden mb-6 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-sm font-semibold flex items-center gap-2">
+                    <span>⚠️</span>
+                    <span id="errorText"></span>
+                </div>
+
+                <!-- لوحة شرح خطوات التحويل الديناميكية -->
+                <div id="stepsPanel" class="rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-sm text-slate-700 dark:text-slate-300 flex items-center gap-2">
+                            <span>🔍</span>
+                            <span>كيف تمت عملية التحويل؟ (تحليل بصري)</span>
+                        </h4>
+                        <span id="activeSourceBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 font-bold">
+                            من النظام الثنائي
+                        </span>
+                    </div>
+                    
+                    <div id="stepsContent" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <!-- يتم ملؤها تلقائياً عبر JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. قواعد التحويل (ابتداءً من الثنائي - Binary) -->
+        <section id="from-binary" class="space-y-6 scroll-mt-24">
+            <div>
+                <h3 class="text-2xl font-bold flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-500 flex items-center justify-center text-sm font-bold">2</span>
+                    قواعد التحويل (ابتداءً من الثنائي - Binary)
+                </h3>
+                <p class="text-slate-600 dark:text-slate-400 mt-1 text-sm sm:text-base">
+                    النظام الثنائي هو نقطة الانطلاق الأسهل لأنه يرتبط مباشرة بالثماني والست عشري دون الحاجة لعمليات قسمة معقدة.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- أ. من الثنائي إلى العشري -->
+                <div class="rounded-2xl bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder p-6 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-bold">الطريقة الأولى</span>
+                            <span class="ltr-math text-xs font-bold text-slate-400">Binary ➔ Decimal</span>
+                        </div>
+                        <h4 class="text-lg font-bold">أ. من الثنائي إلى العشري</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            نضرب كل خانة في <span class="ltr-math font-bold text-amber-500">2</span> مرفوعة لقوة موقعها (نبدأ العد من اليمين بالأس <span class="ltr-math font-bold">0</span>)، ثم نجمع النواتج.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                        <div class="text-xs font-bold text-slate-500">مثال: حول الرقم <span class="ltr-math text-cyan-500">(1101)₂</span> إلى عشري</div>
+                        <div class="ltr-math text-xs sm:text-sm space-y-1 text-slate-700 dark:text-slate-300">
+                            <div>= (1×2³) + (1×2²) + (0×2¹) + (1×2⁰)</div>
+                            <div>= (1×8) + (1×4) + (0×2) + (1×1)</div>
+                            <div class="text-amber-500 font-bold pt-1 border-t border-slate-200 dark:border-slate-800">= 8 + 4 + 0 + 1 = (13)₁₀</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ب. من الثنائي إلى الثماني -->
+                <div class="rounded-2xl bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder p-6 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold">تجميع ثلاثي (2³=8)</span>
+                            <span class="ltr-math text-xs font-bold text-slate-400">Binary ➔ Octal</span>
+                        </div>
+                        <h4 class="text-lg font-bold">ب. من الثنائي إلى الثماني</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            نقسّم الرقم الثنائي من اليمين إلى مجموعات كل منها <strong>3 خانات</strong> (نضيف أصفاراً على اليسار إذا نقصت)، ثم نحسب كل مجموعة بأوزان <span class="ltr-math font-bold text-emerald-500">(4, 2, 1)</span>.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                        <div class="text-xs font-bold text-slate-500">مثال: حول <span class="ltr-math text-cyan-500">(101110)₂</span> إلى ثماني</div>
+                        <div class="ltr-math text-xs sm:text-sm space-y-1.5">
+                            <div class="flex gap-2 justify-center">
+                                <span class="px-2 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 font-bold">101</span>
+                                <span class="px-2 py-1 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-500 font-bold">110</span>
+                            </div>
+                            <div class="text-center text-xs text-slate-400">101 = 4+0+1 = 5 &nbsp;|&nbsp; 110 = 4+2+0 = 6</div>
+                            <div class="text-emerald-500 font-bold text-center pt-1 border-t border-slate-200 dark:border-slate-800">الناتج: (56)₈</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ج. من الثنائي إلى الست عشري -->
+                <div class="rounded-2xl bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder p-6 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 text-xs font-bold">تجميع رباعي (2⁴=16)</span>
+                            <span class="ltr-math text-xs font-bold text-slate-400">Binary ➔ Hex</span>
+                        </div>
+                        <h4 class="text-lg font-bold">ج. من الثنائي إلى الست عشري</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            نقسّم الرقم الثنائي من اليمين إلى مجموعات كل منها <strong>4 خانات</strong>، ثم نحول كل مجموعة باستخدام الأوزان <span class="ltr-math font-bold text-purple-500">(8, 4, 2, 1)</span>.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                        <div class="text-xs font-bold text-slate-500">مثال: حول <span class="ltr-math text-cyan-500">(11011010)₂</span> إلى ست عشري</div>
+                        <div class="ltr-math text-xs sm:text-sm space-y-1.5">
+                            <div class="flex gap-2 justify-center">
+                                <span class="px-2 py-1 rounded bg-purple-500/10 border border-purple-500/30 text-purple-500 font-bold">1101</span>
+                                <span class="px-2 py-1 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-500 font-bold">1010</span>
+                            </div>
+                            <div class="text-center text-xs text-slate-400">1101 = 13 (D) &nbsp;|&nbsp; 1010 = 10 (A)</div>
+                            <div class="text-purple-500 font-bold text-center pt-1 border-t border-slate-200 dark:border-slate-800">الناتج: (DA)₁₆</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. التحويلات العكسية والتحويل بين بقية الأنظمة -->
+        <section id="to-binary" class="grid grid-cols-1 lg:grid-cols-2 gap-8 scroll-mt-24">
+            <!-- التحويلات العكسية (العودة إلى الثنائي) -->
+            <div class="rounded-3xl bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder p-6 sm:p-8 space-y-5">
+                <h3 class="text-xl font-bold flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-500 flex items-center justify-center text-sm font-bold">3</span>
+                    التحويلات العكسية (العودة إلى الثنائي)
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    لتحويل أي نظام إلى الثنائي، نعكس الخطوات السابقة تماماً:
+                </p>
+
+                <div class="space-y-4">
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+                        <h4 class="font-bold text-sm text-emerald-600 dark:text-emerald-400 mb-1">• من الثماني إلى الثنائي:</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mb-2">نفك كل رقم ثماني إلى <strong>3 خانات</strong> ثنائية.</p>
+                        <div class="ltr-math text-xs bg-white dark:bg-slate-950 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800">
+                            (72)₈ ➔ 7=(111) , 2=(010) ➔ <span class="text-cyan-500 font-bold">(111010)₂</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+                        <h4 class="font-bold text-sm text-purple-600 dark:text-purple-400 mb-1">• من الست عشري إلى الثنائي:</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mb-2">نفك كل رمز ست عشري إلى <strong>4 خانات</strong> ثنائية.</p>
+                        <div class="ltr-math text-xs bg-white dark:bg-slate-950 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800">
+                            (2F)₁₆ ➔ 2=(0010) , F[15]=(1111) ➔ <span class="text-cyan-500 font-bold">(00101111)₂</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+                        <h4 class="font-bold text-sm text-amber-600 dark:text-amber-400 mb-1">• من العشري إلى الثنائي (القسمة المتكررة):</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mb-2">نقسم الرقم العشري على <span class="ltr-math font-bold">2</span> ونسجل باقي القسمة، ثم نقرأ البواقي من الأسفل للأعلى.</p>
+                        <div class="ltr-math text-xs bg-white dark:bg-slate-950 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 space-y-1">
+                            <div>13 ÷ 2 = 6 (Rem: <span class="text-amber-500 font-bold">1</span>) ↑</div>
+                            <div>6 ÷ 2 = 3 (Rem: <span class="text-amber-500 font-bold">0</span>) |</div>
+                            <div>3 ÷ 2 = 1 (Rem: <span class="text-amber-500 font-bold">1</span>) |</div>
+                            <div>1 ÷ 2 = 0 (Rem: <span class="text-amber-500 font-bold">1</span>) | ➔ <span class="text-cyan-500 font-bold">(1101)₂</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- التحويل بين بقية الأنظمة -->
+            <div class="rounded-3xl bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                <div class="space-y-5">
+                    <h3 class="text-xl font-bold flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-500 flex items-center justify-center text-sm font-bold">4</span>
+                        التحويل بين بقية الأنظمة
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">
+                        ماذا لو أردنا التحويل مباشرة بين الثماني، العشري، والست عشري؟
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-xl bg-gradient-to-l from-cyan-500/10 to-purple-500/10 border border-cyan-500/20">
+                            <h4 class="font-bold text-sm mb-1.5 flex items-center gap-2">
+                                <span>🌉</span>
+                                <span>بين الثماني والست عشري (جسر الثنائي):</span>
+                            </h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                لا توجد قاعدة مباشرة؛ الأسرع دائماً هو التحويل إلى <strong>الثنائي كوسيط</strong> ثم إعادة تجميع الخانات (من مجموعات ثلاثية إلى رباعية، أو العكس).
+                            </p>
+                            <div class="mt-2 ltr-math text-xs text-center font-bold text-cyan-600 dark:text-cyan-400">
+                                Octal (3-bits) ⟷ Binary ⟷ Hex (4-bits)
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+                            <h4 class="font-bold text-sm mb-1">• من الثماني أو الست عشري إلى العشري:</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                                نستخدم نفس طريقة الضرب في الأساس مرفوعاً للقوة (نضرب في <span class="ltr-math font-bold text-emerald-500">8ⁿ</span> للثماني، أو في <span class="ltr-math font-bold text-purple-500">16ⁿ</span> للست عشري) ونجمع النواتج.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+                            <h4 class="font-bold text-sm mb-1">• من العشري إلى الثماني أو الست عشري:</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                                نستخدم القسمة المتكررة على الأساس الجديد (نقسم على <span class="ltr-math font-bold text-emerald-500">8</span> للتحويل للثماني، أو على <span class="ltr-math font-bold text-purple-500">16</span> للتحويل للست عشري) ونأخذ البواقي من الأسفل للأعلى.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مخطط بصري سريع -->
+                <div class="p-4 rounded-2xl bg-slate-900 text-white text-center space-y-2">
+                    <div class="text-xs text-slate-400">القاعدة الذهبية للتحويل</div>
+                    <div class="text-sm font-bold text-cyan-400">
+                        "عندما تحتار في التحويل بين أي نظامين.. حوّل إلى الثنائي أولاً!"
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. قسم الاختبار التفاعلي (اختبر نفسك) -->
+        <section id="quiz" class="scroll-mt-24">
+            <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-purple-950 text-white p-6 sm:p-10 border border-purple-500/30 shadow-2xl glow-purple">
+                <div class="max-w-2xl mx-auto text-center space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-bold">
+                        <span>🎯 تحدي المهارات</span>
+                        <span>•</span>
+                        <span id="scoreDisplay">النقاط: 0</span>
+                    </div>
+
+                    <h3 class="text-2xl sm:text-3xl font-bold">اختبر فهمك للتحويلات الرقمية</h3>
+                    
+                    <div class="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-4">
+                        <p id="quizPrompt" class="text-slate-300 text-sm sm:text-base">
+                            حوّل الرقم التالي من النظام الثنائي إلى النظام العشري:
+                        </p>
+                        <div id="quizQuestion" class="ltr-math text-3xl sm:text-4xl font-extrabold text-cyan-400 tracking-wider py-2">
+                            (1010)₂
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto pt-2">
+                            <input type="text" id="quizAnswer" onkeypress="if(event.key==='Enter') checkQuizAnswer()" placeholder="اكتب إجابتك هنا..."
+                                class="flex-grow ltr-math text-center px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white font-bold uppercase">
+                            <button onclick="checkQuizAnswer()" class="px-6 py-3 rounded-xl bg-gradient-to-l from-cyan-500 to-purple-600 hover:opacity-90 font-bold text-white transition-all shadow-lg">
+                                تحقق
+                            </button>
+                        </div>
+
+                        <div id="quizFeedback" class="hidden text-sm font-bold pt-2"></div>
+                    </div>
+
+                    <button onclick="generateQuestion()" class="text-xs text-slate-400 hover:text-white underline transition-colors">
+                        تخطي إلى سؤال جديد ↻
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="border-t border-slate-200 dark:border-darkBorder py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+        <p>مختبر الأنظمة الرقمية التفاعلي • صُمم لتبسيط أساسيات علوم الحاسوب</p>
+    </footer>
+
+    <!-- المنطق البرمجي التفاعلي (JavaScript) -->
+    <script>
+        // --- 1. إدارة المظهر (داكن / نهاري) ---
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+            
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.textContent = '🌙';
+                label.textContent = 'الوضع الليلي';
+            } else {
+                html.classList.add('dark');
+                icon.textContent = '☀️';
+                label.textContent = 'وضع القراءة';
+            }
+        }
+
+        // --- 2. منطق المحوّل الرقمي الفوري وشرح الخطوات ---
+        const inputs = {
+            bin: document.getElementById('inputBin'),
+            oct: document.getElementById('inputOct'),
+            dec: document.getElementById('inputDec'),
+            hex: document.getElementById('inputHex')
+        };
+
+        const errorBox = document.getElementById('errorBox');
+        const errorText = document.getElementById('errorText');
+        const stepsContent = document.getElementById('stepsContent');
+        const activeSourceBadge = document.getElementById('activeSourceBadge');
+
+        // التعابير النمطية للتحقق من صحة الإدخال لكل نظام
+        const validators = {
+            bin: /^[01]+$/,
+            oct: /^[0-7]+$/,
+            dec: /^[0-9]+$/,
+            hex: /^[0-9a-fA-F]+$/
+        };
+
+        const baseMap = { bin: 2, oct: 8, dec: 10, hex: 16 };
+        const namesMap = {
+            bin: 'من النظام الثنائي (Base 2)',
+            oct: 'من النظام الثماني (Base 8)',
+            dec: 'من النظام العشري (Base 10)',
+            hex: 'من النظام الست عشري (Base 16)'
+        };
+
+        function clearInputs() {
+            Object.values(inputs).forEach(inp => inp.value = '');
+            errorBox.classList.add('hidden');
+            setSample('1101', 'bin');
+        }
+
+        function setSample(val, type) {
+            inputs[type].value = val;
+            handleConversion(type, val);
+        }
+
+        function handleConversion(sourceType, rawValue) {
+            const val = rawValue.trim();
+            errorBox.classList.add('hidden');
+
+            if (!val) {
+                Object.keys(inputs).forEach(k => {
+                    if (k !== sourceType) inputs[k].value = '';
+                });
+                return;
+            }
+
+            // التحقق من صحة الرموز المدخلة
+            if (!validators[sourceType].test(val)) {
+                errorBox.classList.remove('hidden');
+                const messages = {
+                    bin: 'النظام الثنائي يقبل الأرقام (0 و 1) فقط!',
+                    oct: 'النظام الثماني يقبل الأرقام من (0 إلى 7) فقط!',
+                    dec: 'النظام العشري يقبل الأرقام من (0 إلى 9) فقط!',
+                    hex: 'النظام الست عشري يقبل الأرقام (0-9) والحروف (A-F) فقط!'
+                };
+                errorText.textContent = messages[sourceType];
+                return;
+            }
+
+            // تحويل القيمة إلى رقم صحيح (BigInt لدعم الأرقام الطويلة بدقة)
+            let decimalValue;
+            try {
+                if (sourceType === 'bin') decimalValue = BigInt('0b' + val);
+                else if (sourceType === 'oct') decimalValue = BigInt('0o' + val);
+                else if (sourceType === 'dec') decimalValue = BigInt(val);
+                else if (sourceType === 'hex') decimalValue = BigInt('0x' + val);
+            } catch (e) {
+                errorBox.classList.remove('hidden');
+                errorText.textContent = 'الرقم المدخل كبير جداً أو غير صالح.';
+                return;
+            }
+
+            // تحديث الحقول الأخرى
+            const binStr = decimalValue.toString(2);
+            const octStr = decimalValue.toString(8);
+            const decStr = decimalValue.toString(10);
+            const hexStr = decimalValue.toString(16).toUpperCase();
+
+            if (sourceType !== 'bin') inputs.bin.value = binStr;
+            if (sourceType !== 'oct') inputs.oct.value = octStr;
+            if (sourceType !== 'dec') inputs.dec.value = decStr;
+            if (sourceType !== 'hex') inputs.hex.value = hexStr;
+
+            // تحديث شرح الخطوات البصري
+            renderSteps(sourceType, val.toUpperCase(), binStr, octStr, decStr, hexStr);
+        }
+
+        function renderSteps(sourceType, origVal, binStr, octStr, decStr, hexStr) {
+            activeSourceBadge.textContent = namesMap[sourceType];
+
+            // تقسيم الثنائي إلى مجموعات من 3 للثماني
+            const paddedBin3 = binStr.padStart(Math.ceil(binStr.length / 3) * 3, '0');
+            const groups3 = paddedBin3.match(/.{1,3}/g) || [];
+            const octBreakdown = groups3.map(g => `${g}(${parseInt(g, 2)})`).join(' | ');
+
+            // تقسيم الثنائي إلى مجموعات من 4 للست عشري
+            const paddedBin4 = binStr.padStart(Math.ceil(binStr.length / 4) * 4, '0');
+            const groups4 = paddedBin4.match(/.{1,4}/g) || [];
+            const hexBreakdown = groups4.map(g => `${g}(${parseInt(g, 2).toString(16).toUpperCase()})`).join(' | ');
+
+            // حساب الأوزان للعشري (لأول 8 خانات كحد أقصى للوضوح)
+            let powerFormula = '';
+            if (binStr.length <= 10) {
+                const digits = binStr.split('');
+                const terms = digits.map((d, idx) => {
+                    const power = digits.length - 1 - idx;
+                    return d === '1' ? `2^${power}` : null;
+                }).filter(Boolean);
+                powerFormula = terms.length > 0 ? terms.join(' + ') + ` = ${decStr}` : '0';
+            } else {
+                powerFormula = `مجموع قوى الأساس 2 = ${decStr}`;
+            }
+
+            stepsContent.innerHTML = `
+                <div class="p-3.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
+                    <div class="text-xs font-bold text-amber-500">1. التمثيل العشري (مجموع الأوزان)</div>
+                    <p class="text-xs text-slate-500">جمع قيم الخانات التي تحتوي على 1:</p>
+                    <div class="ltr-math text-xs font-bold text-slate-700 dark:text-slate-200 pt-1 break-all">
+                        ${powerFormula}
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
+                    <div class="text-xs font-bold text-emerald-500">2. التجميع الثلاثي للثماني (Octal)</div>
+                    <p class="text-xs text-slate-500">تقسيم الثنائي من اليمين إلى 3 خانات:</p>
+                    <div class="ltr-math text-xs font-bold text-emerald-500 pt-1 break-all">
+                        ${octBreakdown} ➔ ${octStr}₈
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
+                    <div class="text-xs font-bold text-purple-500">3. التجميع الرباعي للست عشري (Hex)</div>
+                    <p class="text-xs text-slate-500">تقسيم الثنائي من اليمين إلى 4 خانات:</p>
+                    <div class="ltr-math text-xs font-bold text-purple-500 pt-1 break-all">
+                        ${hexBreakdown} ➔ ${hexStr}₁₆
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- 3. منطق الاختبار التفاعلي (Quiz) ---
+        let currentQuiz = { answer: '', explanation: '' };
+        let score = 0;
+
+        function generateQuestion() {
+            const types = [
+                { from: 'bin', to: 'dec', label: 'حوّل من النظام الثنائي إلى العشري:' },
+                { from: 'dec', to: 'bin', label: 'حوّل من النظام العشري إلى الثنائي:' },
+                { from: 'bin', to: 'hex', label: 'حوّل من النظام الثنائي إلى الست عشري:' },
+                { from: 'hex', to: 'bin', label: 'حوّل من النظام الست عشري إلى الثنائي:' },
+                { from: 'bin', to: 'oct', label: 'حوّل من النظام الثنائي إلى الثماني:' }
+            ];
+
+            const chosen = types[Math.floor(Math.random() * types.length)];
+            // توليد رقم عشوائي بين 5 و 63 ليكون مناسباً للتدريب الذهني السريع
+            const randomNum = Math.floor(Math.random() * 59) + 5;
+
+            const formats = {
+                bin: `(${randomNum.toString(2)})₂`,
+                oct: `(${randomNum.toString(8)})₈`,
+                dec: `(${randomNum.toString(10)})₁₀`,
+                hex: `(${randomNum.toString(16).toUpperCase()})₁₆`
+            };
+
+            const rawAnswers = {
+                bin: randomNum.toString(2),
+                oct: randomNum.toString(8),
+                dec: randomNum.toString(10),
+                hex: randomNum.toString(16).toUpperCase()
+            };
+
+            currentQuiz.answer = rawAnswers[chosen.to];
+            currentQuiz.explanation = `الإجابة الصحيحة هي ${currentQuiz.answer} (القيمة العشرية = ${randomNum})`;
+
+            document.getElementById('quizPrompt').textContent = chosen.label;
+            document.getElementById('quizQuestion').textContent = formats[chosen.from];
+            document.getElementById('quizAnswer').value = '';
+            document.getElementById('quizFeedback').classList.add('hidden');
+        }
+
+        function checkQuizAnswer() {
+            const userAns = document.getElementById('quizAnswer').value.trim().toUpperCase();
+            const feedback = document.getElementById('quizFeedback');
+            
+            if (!userAns) return;
+
+            feedback.classList.remove('hidden');
+            // إزالة الأصفار اليسارية الزائدة عند المقارنة
+            const normalizedUser = userAns.replace(/^0+/, '') || '0';
+            const normalizedCorrect = currentQuiz.answer.replace(/^0+/, '') || '0';
+
+            if (normalizedUser === normalizedCorrect) {
+                score += 10;
+                document.getElementById('scoreDisplay').textContent = `النقاط: ${score}`;
+                feedback.className = 'text-sm font-bold pt-2 text-emerald-400';
+                feedback.textContent = `🎉 أحسنت! إجابة صحيحة (+10 نقاط). جارٍ تحضير السؤال التالي...`;
+                setTimeout(generateQuestion, 1500);
+            } else {
+                feedback.className = 'text-sm font-bold pt-2 text-rose-400';
+                feedback.textContent = `❌ إجابة غير دقيقة. ${currentQuiz.explanation}`;
+            }
+        }
+
+        // تهيئة الصفحة عند التحميل بمثال تفاعلي وسؤال اختبار
+        window.addEventListener('DOMContentLoaded', () => {
+            setSample('11011010', 'bin');
+            generateQuestion();
+        });
+    </script>
+</body>
+</html>
